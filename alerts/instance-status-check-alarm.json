@@ -1,0 +1,29 @@
+{
+  "AlarmName": "lab-ec2-status-check-failed",
+  "AlarmDescription": "Lab sample only. Not attached to a live AWS account. StatusCheckFailed is at or above 1 for two 1-minute periods. Documentation instance i-1234567890abcdef0 in account 123456789012.",
+  "ActionsEnabled": false,
+  "OKActions": [],
+  "AlarmActions": [],
+  "InsufficientDataActions": [],
+  "MetricName": "StatusCheckFailed",
+  "Namespace": "AWS/EC2",
+  "Statistic": "Maximum",
+  "Dimensions": [
+    {
+      "Name": "InstanceId",
+      "Value": "i-1234567890abcdef0"
+    }
+  ],
+  "Period": 60,
+  "EvaluationPeriods": 2,
+  "DatapointsToAlarm": 2,
+  "Threshold": 1.0,
+  "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+  "TreatMissingData": "breaching",
+  "Tags": [
+    {
+      "Key": "sample_type",
+      "Value": "lab-sample"
+    }
+  ]
+}

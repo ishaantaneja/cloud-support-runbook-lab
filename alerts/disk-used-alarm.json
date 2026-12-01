@@ -1,0 +1,45 @@
+{
+  "AlarmName": "lab-host-disk-root-high",
+  "AlarmDescription": "Lab sample only. Not attached to a live AWS account. CloudWatch agent disk_used_percent on / at or above 85 percent for two 5-minute periods. Documentation instance i-1234567890abcdef0 in account 123456789012.",
+  "ActionsEnabled": false,
+  "OKActions": [],
+  "AlarmActions": [],
+  "InsufficientDataActions": [],
+  "MetricName": "disk_used_percent",
+  "Namespace": "CWAgent",
+  "Statistic": "Average",
+  "Dimensions": [
+    {
+      "Name": "InstanceId",
+      "Value": "i-1234567890abcdef0"
+    },
+    {
+      "Name": "path",
+      "Value": "/"
+    },
+    {
+      "Name": "fstype",
+      "Value": "xfs"
+    },
+    {
+      "Name": "device",
+      "Value": "nvme0n1p1"
+    },
+    {
+      "Name": "host",
+      "Value": "lab-host.example.com"
+    }
+  ],
+  "Period": 300,
+  "EvaluationPeriods": 2,
+  "DatapointsToAlarm": 2,
+  "Threshold": 85.0,
+  "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+  "TreatMissingData": "notBreaching",
+  "Tags": [
+    {
+      "Key": "sample_type",
+      "Value": "lab-sample"
+    }
+  ]
+}

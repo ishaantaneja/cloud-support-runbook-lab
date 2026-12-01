@@ -1,0 +1,29 @@
+{
+  "AlarmName": "lab-ec2-cpu-high",
+  "AlarmDescription": "Lab sample only. Not attached to a live AWS account. Average CPUUtilization at or above 80 percent for two 5-minute periods. Documentation instance i-1234567890abcdef0 in account 123456789012.",
+  "ActionsEnabled": false,
+  "OKActions": [],
+  "AlarmActions": [],
+  "InsufficientDataActions": [],
+  "MetricName": "CPUUtilization",
+  "Namespace": "AWS/EC2",
+  "Statistic": "Average",
+  "Dimensions": [
+    {
+      "Name": "InstanceId",
+      "Value": "i-1234567890abcdef0"
+    }
+  ],
+  "Period": 300,
+  "EvaluationPeriods": 2,
+  "DatapointsToAlarm": 2,
+  "Threshold": 80.0,
+  "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+  "TreatMissingData": "notBreaching",
+  "Tags": [
+    {
+      "Key": "sample_type",
+      "Value": "lab-sample"
+    }
+  ]
+}

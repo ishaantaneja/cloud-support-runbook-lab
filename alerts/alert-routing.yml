@@ -1,0 +1,42 @@
+# Generic lab routing for sample alerts. This file does not contact any
+# external service and is not an AWS, SNS or on-call platform config.
+# Timings are practice targets from docs/sla-tracking.md, not customer SLAs.
+
+defaults:
+  timezone: Asia/Calcutta
+  documentation_account_id: "123456789012"
+  assigned_role: L1 Cloud Support
+  escalate_to: Senior Engineer
+
+routes:
+  - match:
+      severity: critical
+    respond_within: 15m
+    escalate_after: 15m
+    assigned_role: L1 Cloud Support
+    escalate_to: Senior Engineer
+    notes: Confirm the symptom, open a P1 ticket, and start first-line checks. Escalate if the issue is still open at 15 minutes.
+
+  - match:
+      severity: high
+    respond_within: 1h
+    escalate_after: 1h
+    assigned_role: L1 Cloud Support
+    escalate_to: Senior Engineer
+    notes: Open a P2 ticket and work the first-line checks. Escalate if the target is at risk or the next step is outside L1.
+
+  - match:
+      severity: medium
+    respond_within: 4h
+    escalate_after: 4h
+    assigned_role: L1 Cloud Support
+    escalate_to: Senior Engineer
+    notes: Open a P3 ticket for a limited alert or a standard query.
+
+  - match:
+      severity: low
+    respond_within: 1d
+    escalate_after: 1d
+    assigned_role: L1 Cloud Support
+    escalate_to: Senior Engineer
+    notes: Open a P4 ticket for a non-urgent query or documentation request.
